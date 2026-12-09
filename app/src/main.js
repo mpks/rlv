@@ -64,8 +64,6 @@ import { initDialog }
   from './ui/dialog.js';
 import { initDropZone }
   from './ui/dropzone.js';
-import { loadFromQuery }
-  from './io/urlLoad.js';
 import { initDesktop }
   from './platform/desktop.js';
 import { initColorLegend }
@@ -168,6 +166,3 @@ initNavigation();
 initTooltip();
 initHKLLabels();
 initColorLegend();
-
-// Load files named in the address (?expt=…&refl=…), if any.
-loadFromQuery(loadFiles);
