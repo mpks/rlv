@@ -1,0 +1,168 @@
+/*
+ * embed/viewer.css
+ *
+ * Every rule is under .rlv-embed (or .rlv-fullpage), so the viewer does not
+ * restyle the host page, and the host page's rules for plain elements
+ * (button, input, …) are reset inside the viewer.
+ */
+
+/* Used only when new Viewer() is called without a container. */
+.rlv-fullpage {
+  position: fixed;
+  inset: 0;
+}
+
+.rlv-embed {
+  --rlv-bg: #0d0d14;
+  --rlv-panel: #15151f;
+  --rlv-border: #2a2a3a;
+  --rlv-text: #ccc;
+  --rlv-dim: #777;
+  --rlv-accent: #4a9eff;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--rlv-bg);
+  color: var(--rlv-text);
+  font: 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.rlv-embed *,
+.rlv-embed *::before,
+.rlv-embed *::after {
+  box-sizing: border-box;
+}
+
+/* ── Top bar ── */
+.rlv-embed .rlv-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 10px;
+  background: var(--rlv-panel);
+  border-bottom: 1px solid var(--rlv-border);
+}
+.rlv-embed .rlv-title {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-right: 6px;
+}
+.rlv-embed .rlv-btn {
+  margin: 0;
+  padding: 3px 10px;
+  font: inherit;
+  color: var(--rlv-text);
+  background: #22222f;
+  border: 1px solid var(--rlv-border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.rlv-embed .rlv-btn:hover {
+  border-color: var(--rlv-accent);
+  color: #fff;
+}
+.rlv-embed .rlv-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--rlv-dim);
+}
+.rlv-embed .rlv-status.rlv-error { color: #ff6b6b; }
+.rlv-embed .rlv-version { color: #555; font-size: 10px; }
+
+/* ── Side panel + 3D view ── */
+.rlv-embed .rlv-main {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.rlv-embed .rlv-side {
+  flex: 0 0 220px;
+  padding: 10px 12px;
+  overflow-y: auto;
+  background: var(--rlv-panel);
+  border-right: 1px solid var(--rlv-border);
+}
+.rlv-embed .rlv-section {
+  margin: 12px 0 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rlv-dim);
+}
+.rlv-embed .rlv-section:first-child { margin-top: 0; }
+.rlv-embed .rlv-info { margin-top: 6px; }
+
+/* ── File choosers ── */
+.rlv-embed .rlv-file { margin-bottom: 8px; }
+.rlv-embed .rlv-file-label {
+  margin-bottom: 2px;
+  font-size: 11px;
+  color: var(--rlv-dim);
+}
+.rlv-embed .rlv-file-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rlv-embed .rlv-file-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, monospace;
+}
+.rlv-embed .rlv-file-name.rlv-empty {
+  color: var(--rlv-dim);
+  font-family: inherit;
+  font-style: italic;
+}
+.rlv-embed .rlv-file .rlv-btn { flex: 0 0 auto; }
+/* The file that is still missing. */
+.rlv-embed .rlv-file.rlv-next .rlv-btn {
+  border-color: var(--rlv-accent);
+  color: #fff;
+  background: #1d3350;
+}
+.rlv-embed .rlv-hint {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--rlv-dim);
+}
+.rlv-embed .rlv-hint[hidden] { display: none; }
+.rlv-embed .rlv-row {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+.rlv-embed .rlv-row input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--rlv-accent);
+}
+.rlv-embed .rlv-num {
+  width: 2.5em;
+  text-align: right;
+  font-family: ui-monospace, monospace;
+}
+.rlv-embed .rlv-view {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.rlv-embed .rlv-view canvas {
+  display: block;
+}

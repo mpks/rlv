@@ -1,0 +1,44 @@
+# Build the embeddable viewer (viewer.js + viewer.css + example index.html)
+# on every push to main, on pull requests, and on demand.
+#
+# Download the result from the run's page on the Actions tab:
+# Artifacts -> rlv-embed (a zip with the three files).
+name: Build embeddable viewer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:        # allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # full history and tags, for the version label (git describe)
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - run: npm ci
+      - run: npm run build:embed
+
+      - name: List output
+        run: ls -l ccp4_cloud
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rlv-embed
+          path: app/ccp4_cloud/
+          if-no-files-found: error

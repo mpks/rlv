@@ -11,6 +11,8 @@
 #   - RLV_<version>_universal.dmg    (macOS, Apple Silicon and Intel)
 #   - the same with fixed names (RLV-linux-x86_64.AppImage, RLV-macos-universal.dmg, …)
 #   - rlv.html                       (the single-file web viewer)
+#   - rlv-libs.js, viewer.js, viewer.css (+ .map files) and
+#     rlv-ccp4-cloud.zip               (the embeddable viewer, all files)
 # Check it on the Releases page, then click "Publish release".
 # The README links to .../releases/latest/download/<fixed name>, which
 # always points at the newest *published* (not draft) release.
@@ -103,7 +105,10 @@ jobs:
             `xattr -dr com.apple.quarantine /Applications/RLV.app` in Terminal.
 
             **Web version:** `rlv.html` is the single-file viewer. Open it in a browser,
-            or host it on a web server (see the README for `?expt=…&refl=…`).
+            or host it on a web server.
+
+            **Embeddable viewer:** `rlv-libs.js`, `viewer.js` and `viewer.css` (also in
+            `rlv-ccp4-cloud.zip`, with an example page) for including RLV in other web pages.
           releaseDraft: true
           prerelease: false
 
@@ -131,3 +136,18 @@ jobs:
         run: |
           cp app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg RLV-macos-universal.dmg
           gh release upload "$GITHUB_REF_NAME" --clobber RLV-macos-universal.dmg
+
+      # Embeddable viewer (rlv-libs.js, viewer.js, viewer.css), built from
+      # the same source by npm run build:embed into app/ccp4_cloud/.
+      - name: Attach embeddable viewer
+        if: startsWith(matrix.platform, 'ubuntu')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RLV_VERSION: ${{ github.ref_name }}
+        run: |
+          (cd app && npm run build:embed)
+          cd app/ccp4_cloud
+          zip -r ../../rlv-ccp4-cloud.zip .
+          gh release upload "$GITHUB_REF_NAME" --clobber \
+            rlv-libs.js rlv-libs.js.map viewer.js viewer.js.map viewer.css \
+            ../../rlv-ccp4-cloud.zip

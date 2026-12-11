@@ -1,0 +1,23 @@
+<!doctype html>
+<!--
+  Example of embedding RLV into CCP4 cloud.
+-->
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>RLV embed example</title>
+  <link rel="stylesheet" type="text/css" href="viewer.css"/>
+  <script type="text/javascript" src="rlv-libs.js"></script>
+  <script type="text/javascript" src="viewer.js"></script>
+</head>
+<body style="margin: 0">
+<script>
+  let expt_file_url = 'data.expt';
+  let refl_file_url = 'data.refl';
+  let V = new Viewer();
+  V.set_expt(expt_file_url);
+  V.set_refl(refl_file_url);
+  V.start();
+</script>
+</body>
+</html>
